@@ -1,6 +1,15 @@
 # DataComPy integration for the Open Data Products SDK
 
-Reconcile a source CSV and a delivered CSV by unique record key. The reconciliation command and Python API operate on local UTF-8 CSV extracts.
+This free SDK extension reconciles a source CSV and a delivered CSV by unique record key. The reconciliation command and Python API operate on local UTF-8 CSV extracts.
+
+## Use the skill
+
+Enable [`odp-datacompy-reconcile`](skills/odp-datacompy-reconcile/SKILL.md) in your agent host and ask:
+
+> Use $odp-datacompy-reconcile to compare source.csv with delivery.csv. Join on order_id and compare amount with an absolute tolerance of 0.01.
+
+The skill calls `open-data-products datacompy reconcile` with your files and explains
+the plugin's result. To try the bundled data, ask the skill to run its example.
 
 ## Install and verify
 
@@ -8,8 +17,8 @@ From a checkout of this repository in a Python 3.12 environment, install the SDK
 revision with plugin discovery and the integration together.
 
 ```sh
-python -m pip install "git+https://github.com/Open-Data-Product-Initiative/odp-agent-sdk.git@c89a48fe0d9e4e20c2d20f2704ab520b24589eb0" .
-odp-datacompy setup --json
+python -m pip install "git+https://github.com/Open-Data-Product-Initiative/odp-agent-sdk.git@ad07ef51cc6985e9c09bcee70838ccb333ecef8d" .
+open-data-products datacompy setup --json
 ```
 
 Skills are installed under `share/open-data-products/odp-datacompy/skills/` in the
@@ -27,11 +36,7 @@ For the optional native build, run the reference checkout's
 
 License: Apache-2.0.
 
-## Reconcile two deliveries
-
-```sh
-odp-datacompy reconcile skills/odp-datacompy-reconcile/assets/source.csv skills/odp-datacompy-reconcile/assets/delivery.csv --key order_id --numeric-column amount --abs-tol 0.01 --key-limit 3
-```
+## Comparison details
 
 Both example files contain three records. The report identifies missing order
 `003`, unexpected order `004`, and one changed amount among the shared keys.
