@@ -1,5 +1,6 @@
 import json
 from importlib.metadata import distribution
+import shlex
 import subprocess
 
 import pytest
@@ -14,21 +15,20 @@ def compare(tmp_path, left, right, **options):
     return reconcile(source, delivered, key="id", **options)
 
 
-def test_delivery_example_via_installed_command():
+def test_installed_skill_runs_the_plugin():
     dist = distribution("odp-datacompy")
-    (sample,) = [p for p in dist.files if p.name == "source.csv"]
-    examples = dist.locate_file(sample).parent
-    command = [
-        "odp-datacompy",
-        "reconcile",
-        examples / "source.csv",
-        examples / "delivery.csv",
+    (skill_path,) = [
+        item
+        for item in dist.files
+        if item.name == "SKILL.md" and item.parent.name == "odp-datacompy-reconcile"
     ]
-    result = subprocess.run(
-        [*command, "--key", "order_id", "--key-limit", "1"],
-        capture_output=True,
-        text=True,
+    skill = dist.locate_file(skill_path)
+    example = (
+        skill.read_text(encoding="utf-8").split("```sh\n", 1)[1].split("\n```", 1)[0]
     )
+    command = shlex.split(example)
+    assert command[:3] == ["open-data-products", "datacompy", "reconcile"]
+    result = subprocess.run(command, cwd=skill.parent, capture_output=True, text=True)
     assert result.returncode == 1
     report = json.loads(result.stdout)
     assert (report["missing_records"], report["extra_records"]) == (1, 1)
@@ -99,7 +99,8 @@ def test_header_only_and_key_only_deliveries(tmp_path):
 def test_cli_error(tmp_path):
     result = subprocess.run(
         [
-            "odp-datacompy",
+            "open-data-products",
+            "datacompy",
             "reconcile",
             tmp_path / "absent",
             tmp_path / "absent",
