@@ -30,7 +30,7 @@ License: Apache-2.0.
 ## Reconcile two deliveries
 
 ```sh
-odp-datacompy reconcile examples/source.csv examples/delivery.csv --key order_id --numeric-column amount --abs-tol 0.01 --key-limit 3
+odp-datacompy reconcile skills/odp-datacompy-reconcile/assets/source.csv skills/odp-datacompy-reconcile/assets/delivery.csv --key order_id --numeric-column amount --abs-tol 0.01 --key-limit 3
 ```
 
 Both example files contain three records. The report identifies missing order

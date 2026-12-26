@@ -31,6 +31,8 @@ odp_datacompy = ["plugin.json"]
 "share/open-data-products/odp-datacompy/skills/odp-datacompy-setup" = ["skills/odp-datacompy-setup/SKILL.md"]
 "share/open-data-products/odp-datacompy/skills/odp-datacompy-reconcile" = ["skills/odp-datacompy-reconcile/SKILL.md"]
 
+"share/open-data-products/odp-datacompy/skills/odp-datacompy-reconcile/assets" = ["skills/odp-datacompy-reconcile/assets/*.csv"]
+
 [tool.maysano.plugin-build]
 native-modules = ["odp_datacompy.cli"]
 skills-directory = "skills"

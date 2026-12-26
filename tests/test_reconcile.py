@@ -1,5 +1,5 @@
 import json
-from pathlib import Path
+from importlib.metadata import distribution
 import subprocess
 
 import pytest
@@ -15,7 +15,9 @@ def compare(tmp_path, left, right, **options):
 
 
 def test_delivery_example_via_installed_command():
-    examples = Path(__file__).resolve().parents[1] / "examples"
+    dist = distribution("odp-datacompy")
+    (sample,) = [p for p in dist.files if p.name == "source.csv"]
+    examples = dist.locate_file(sample).parent
     command = [
         "odp-datacompy",
         "reconcile",

@@ -8,10 +8,10 @@ agreed unique key. Identifiers retain leading zeroes. Compare text exactly by
 default. Supply numeric fields and their absolute tolerance only when the
 user's comparison calls for floating-point semantics.
 
-From the repository checkout the example is runnable:
+From this skill directory, run the bundled example:
 
 ```sh
-odp-datacompy reconcile examples/source.csv examples/delivery.csv --key order_id --numeric-column amount --abs-tol 0.01
+odp-datacompy reconcile assets/source.csv assets/delivery.csv --key order_id --numeric-column amount --abs-tol 0.01
 ```
 
 Expect one missing record, one extra, and one differing amount. Exit 1 is a
