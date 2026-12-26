@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "odp-datacompy"
+version = "0.1.0.dev1"
+description = "DataComPy integration for the Open Data Products SDK"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+requires-python = ">=3.12"
+dependencies = ["open-data-products>=1.0.0.dev1", "datacompy>=1.3,<2", "pandas>=2.2,<4"]
+
+[project.urls]
+Repository = "https://github.com/Open-Data-Product-Initiative/datacompy-integration"
+
+[project.scripts]
+odp-datacompy = "odp_datacompy.cli:main"
+
+[project.entry-points."open_data_products.plugins.v1"]
+odp-datacompy = "odp_datacompy:PLUGIN_DESCRIPTOR"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+odp_datacompy = ["plugin.json"]
+
+[tool.setuptools.data-files]
+"share/open-data-products/odp-datacompy/skills/odp-datacompy-setup" = ["skills/odp-datacompy-setup/SKILL.md"]
+"share/open-data-products/odp-datacompy/skills/odp-datacompy-reconcile" = ["skills/odp-datacompy-reconcile/SKILL.md"]
+
+[tool.maysano.plugin-build]
+native-modules = ["odp_datacompy.cli"]
+skills-directory = "skills"

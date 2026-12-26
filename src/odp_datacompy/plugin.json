@@ -1,0 +1,34 @@
+{
+  "id": "odp-datacompy",
+  "contract": "1.0",
+  "sdk_requirement": ">=1.0.0.dev1",
+  "root_command": "odp-datacompy",
+  "setup_command": [
+    "odp-datacompy",
+    "setup"
+  ],
+  "licensing": {
+    "kind": "open"
+  },
+  "capabilities": [
+    {
+      "id": "odp-datacompy.setup",
+      "description": "Report installed SDK discovery and available commands.",
+      "access": "open",
+      "interfaces": [
+        "cli",
+        "skill"
+      ]
+    },
+    {
+      "id": "odp-datacompy.reconcile",
+      "description": "Reconcile a source CSV and a delivered CSV by unique record key.",
+      "access": "open",
+      "interfaces": [
+        "cli",
+        "python",
+        "skill"
+      ]
+    }
+  ]
+}
