@@ -11,6 +11,8 @@ Enable [`odp-datacompy-reconcile`](skills/odp-datacompy-reconcile/SKILL.md) in y
 The skill calls `open-data-products datacompy reconcile` with your files and explains
 the plugin's result. To try the bundled data, ask the skill to run its example.
 
+Try the [customer delivery acceptance case](examples/customer-delivery/README.md). A retailer reconciles its staged orders against the provider’s dispatch before releasing a settlement batch. Both sides report the same row count and total. The skill finds which records differ, then checks the corrected load.
+
 ## Install and verify
 
 From a checkout of this repository in a Python 3.12 environment, install the SDK
