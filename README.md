@@ -61,3 +61,15 @@ from odp_datacompy.reconcile import reconcile
 report = reconcile("source.csv", "delivery.csv", key="order_id",
                    numeric_columns=["amount"], abs_tol=0.01)
 ```
+
+## Assistant skills
+
+Choose a skill for the job. Each folder includes instructions for Codex and Claude Code.
+
+- [Check the effect of numeric tolerance](skills/odp-datacompy-check-tolerance/SKILL.md) — Measure which CSV column differences remain when the agreed absolute numeric tolerance is applied.
+- [Reconcile a delivered CSV](skills/odp-datacompy-reconcile/SKILL.md) — Compare a dispatched CSV and a delivered CSV by unique record key to find missing rows, extra rows and changed values.
+- [Set up DataComPy](skills/odp-datacompy-setup/SKILL.md) — Verify that the selected SDK environment discovers the DataComPy integration before running its workflows.
+- [Trace missing delivery records](skills/odp-datacompy-trace-missing-keys/SKILL.md) — Identify records present on only one side of a CSV delivery and provide bounded examples for investigation.
+- [Verify a replayed CSV delivery](skills/odp-datacompy-verify-replay/SKILL.md) — Determine whether a corrected customer load resolves discrepancies against the same frozen dispatch.
+
+From an installation built from this revision, copy the chosen folder from `$VIRTUAL_ENV/share/open-data-products/odp-datacompy/skills/` into the project’s `.agents/skills/` for Codex or `.claude/skills/` for Claude Code. Copy the whole folder so the examples and release history travel with it.
