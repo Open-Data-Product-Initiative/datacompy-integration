@@ -1,0 +1,32 @@
+{
+  "name": "odp-datacompy",
+  "version": "0.1.2",
+  "description": "Compare source and delivered CSV extracts by record key with the open-source DataComPy integration for the Open Data Products SDK.",
+  "author": {
+    "name": "Open Data Product Initiative",
+    "url": "https://github.com/Open-Data-Product-Initiative"
+  },
+  "homepage": "https://github.com/Open-Data-Product-Initiative/datacompy-integration",
+  "repository": "https://github.com/Open-Data-Product-Initiative/datacompy-integration",
+  "license": "Apache-2.0",
+  "keywords": ["csv", "data reconciliation", "DataComPy", "data quality", "delivery verification"],
+  "skills": "./skills/",
+  "requires_local_executor": true,
+  "interface": {
+    "displayName": "DataComPy CSV Reconciliation",
+    "shortDescription": "Check a delivered CSV by key",
+    "longDescription": "Compare two local UTF-8 CSV extracts using a unique record key. Find missing and extra records, count differences by column, apply an agreed numeric tolerance, and verify a corrected delivery. Includes five skills and a sample pair of CSVs. Uses a local Python 3.12 environment with the Open Data Products SDK and its DataComPy integration. Both extracts must fit in memory. The Open Data Product Initiative maintains the SDK integration for Capital One’s DataComPy library. Find the integration in the Maysano plugin catalog under datacompy.",
+    "developerName": "Open Data Product Initiative",
+    "category": "Developer Tools",
+    "capabilities": [],
+    "websiteURL": "https://maysano.com/sdk-plugins/",
+    "supportURL": "https://github.com/Open-Data-Product-Initiative/datacompy-integration/issues",
+    "composerIcon": "./.codex-plugin/assets/publisher-icon.png",
+    "logo": "./.codex-plugin/assets/publisher-icon.png",
+    "defaultPrompt": [
+      "Compare the bundled source and delivery CSVs by order_id and explain the differences.",
+      "Which record keys are missing from the delivered CSV?",
+      "Verify the corrected delivery against the original source CSV."
+    ]
+  }
+}
