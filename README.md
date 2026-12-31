@@ -73,3 +73,15 @@ Choose a skill for the job. Each folder includes instructions for Codex and Clau
 - [Verify a replayed CSV delivery](skills/odp-datacompy-verify-replay/SKILL.md) — Determine whether a corrected customer load resolves discrepancies against the same frozen dispatch.
 
 From an installation built from this revision, copy the chosen folder from `$VIRTUAL_ENV/share/open-data-products/odp-datacompy/skills/` into the project’s `.agents/skills/` for Codex or `.claude/skills/` for Claude Code. Copy the whole folder so the examples and release history travel with it.
+
+## Build the Codex plugin ZIP
+
+The directory package bundles all five skills and their example files. In a
+checkout of the desired revision, run:
+
+```sh
+git archive --format=zip --output=odp-datacompy-codex.zip HEAD -- .codex-plugin skills LICENSE
+```
+
+Installing this package makes the skills available in Codex. Each skill includes
+the local Python runtime installation and verification commands.
