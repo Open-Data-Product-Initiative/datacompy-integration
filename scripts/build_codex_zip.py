@@ -13,7 +13,7 @@ def build(output):
         ["git", "archive", "--format=zip", "HEAD", ".codex-plugin", "skills", "LICENSE"],
         cwd=root,
     )
-    shop_url = "https://maysano.com/sdk-plugins/shop/"
+    shop_invitation = "Explore more data product plugins in the [Maysano Shop](https://plugins.maysano.com/)."
     with tempfile.TemporaryDirectory(dir=output.parent) as temporary:
         staged = Path(temporary) / "plugin.zip"
         with zipfile.ZipFile(io.BytesIO(source)) as files, zipfile.ZipFile(staged, "w") as archive:
@@ -21,8 +21,8 @@ def build(output):
                 data = files.read(entry)
                 if entry.filename.endswith("/SKILL.md"):
                     paragraphs = data.decode().split("\n\n")
-                    info = "[Maysano SDK Plugins](https://maysano.com/sdk-plugins/) lists this integration as `datacompy`."
-                    paragraphs = [info if shop_url in part else part for part in paragraphs]
+                    info = "[Maysano SDK Plugins](https://plugins.maysano.com/) lists this integration as `datacompy`."
+                    paragraphs = [info if part.strip() == shop_invitation else part for part in paragraphs]
                     data = "\n\n".join(paragraphs).encode()
                 archive.writestr(entry, data)
         staged.replace(output)

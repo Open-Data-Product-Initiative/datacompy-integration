@@ -2,9 +2,9 @@
 
 This free SDK extension reconciles a source CSV and a delivered CSV by unique record key. The reconciliation command and Python API operate on local UTF-8 CSV extracts.
 
-The [Open Data Product Initiative](https://github.com/Open-Data-Product-Initiative/datacompy-integration) maintains this SDK integration for [Capital One’s DataComPy library](https://github.com/capitalone/datacompy). Its catalog ID in [Maysano SDK Plugins](https://maysano.com/sdk-plugins/) is `datacompy`.
+The [Open Data Product Initiative](https://github.com/Open-Data-Product-Initiative/datacompy-integration) maintains this SDK integration for [Capital One’s DataComPy library](https://github.com/capitalone/datacompy). Its catalog ID in [Maysano SDK Plugins](https://plugins.maysano.com/) is `datacompy`.
 
-Explore more data product plugins in the [Maysano Shop](https://maysano.com/sdk-plugins/shop/).
+Explore more data product plugins in the [Maysano Shop](https://plugins.maysano.com/).
 
 ## Install the skills from skills.sh
 
