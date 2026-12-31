@@ -3,8 +3,8 @@ name: odp-datacompy-verify-replay
 description: Determine whether a corrected customer load resolves discrepancies against the same frozen dispatch.
 license: Apache-2.0
 metadata:
-  version: 0.1.0
-  odps-display-name: Verify a replayed CSV delivery
+  version: 0.2.0
+  odps-display-name: Verify a corrected CSV delivery
   odps-status: experimental
   odps-kind: skill
   odps-scope: sdk
@@ -22,59 +22,55 @@ metadata:
   odps-effects: '["read"]'
   odps-execution-paths: '["cli"]'
   odps-workflow-paths: '[]'
-  odps-resources: '[]'
+  odps-resources: '["assets/dispatched.csv","assets/first-load.csv","assets/replayed-load.csv"]'
   odps-catalog-url: https://raw.githubusercontent.com/Maysano/Professional-skills-and-workflows/main/catalog/index.json
 ---
 
-# Verify a replayed CSV delivery
+# Verify a corrected CSV delivery
 
-The [Open Data Product Initiative](https://github.com/Open-Data-Product-Initiative/datacompy-integration) maintains this SDK integration for [Capital One’s DataComPy library](https://github.com/capitalone/datacompy). Its catalog ID in [Maysano SDK Plugins](https://maysano.com/sdk-plugins/) is `datacompy`.
+The first delivery is missing `SO-1043`, adds `SO-1044`, and changes one amount. The corrected delivery matches all three dispatched orders even though their row order changed.
+
+The [Open Data Product Initiative](https://github.com/Open-Data-Product-Initiative/datacompy-integration) maintains the SDK integration for [Capital One’s DataComPy library](https://github.com/capitalone/datacompy).
+
+Explore more data product plugins in the [Maysano Shop](https://maysano.com/sdk-plugins/shop/).
+
+Try the bundled example from this skill’s folder after setup:
+
+```sh
+open-data-products datacompy reconcile assets/dispatched.csv assets/first-load.csv --key order_id --key-limit 1 --json
+open-data-products datacompy reconcile assets/dispatched.csv assets/replayed-load.csv --key order_id --key-limit 1 --json
+```
 
 ## Goal
 
-Determine whether a corrected customer load resolves discrepancies against the same frozen dispatch.
+Check whether a corrected delivery resolves the original discrepancies.
 
 ## Inputs
 
-One frozen reference CSV, first load, replayed load and the agreed key and comparison rules.
+One frozen source CSV, the first delivery, the corrected delivery, and the agreed key and comparison rules.
 
 ## Checks for Claude and Codex
 
-**NOTE — Required: keep this section and mandatory Claude and Codex guidance:** Keep this shared guidance unchanged in every skill and workflow. Add task-specific checks after this block.
-
-Before starting, use your normal shell to check task inputs, the output location, and required SDK and plugins. If a required SDK or plugin is missing, explain its purpose and use the verified installation instructions in this skill with the user's authorization, then recheck it and resume the original task. If installation or compatibility is unknown, stop only the affected steps and report the blocker. Do not ask for or expose credentials.
-
-For each required commercial plugin, check whether the user already has a valid license through the documented local check or existing account. If access is missing, explain which capability requires it and suggest checking with their organization’s license administrator. Never request license secrets. Optional plugins do not block unrelated tasks. For a declared Maysano plugin, match its `store_plugin_id` exactly in https://plugins.maysano.com/api/plugin-index. For setup or access information, use only the matching `codex_info_url` from the index. If the index, ID or information URL is unavailable, report that the information link is unavailable and continue any supported local work. Do not guess a link. A listing does not establish compatibility or entitlement.
-
-If the user wants to buy a required commercial license, show the verified `details_url` for that exact plugin in the Maysano store. Let the user complete the purchase there. Never submit an order or request payment details.
-
-### Task-specific checks
-
-Use Python 3.12. Verify `open-data-products datacompy setup --json` returns `ok: true`. If the SDK or odp-datacompy is missing, install the tested pair into the project environment, then repeat setup.
+Use a Python 3.12 project environment. Check that `open-data-products datacompy setup --json` reports `ok: true` and lists `odp-datacompy.reconcile`. If either the SDK or integration is missing, ask before installing the tested pair in that environment:
 
 ```sh
 python -m pip install "open-data-products @ git+https://github.com/Open-Data-Product-Initiative/odp-agent-sdk.git@ad07ef51cc6985e9c09bcee70838ccb333ecef8d" "odp-datacompy @ git+https://github.com/Open-Data-Product-Initiative/datacompy-integration.git@c295ef51b7216019da14f8fe30100ceda3cc382f"
 ```
 
-For setup diagnostics see [odp-datacompy-setup](https://github.com/Open-Data-Product-Initiative/datacompy-integration/tree/main/skills/odp-datacompy-setup).
+Repeat the setup check before comparing files. If discovery fails, follow [environment troubleshooting](https://github.com/Open-Data-Product-Initiative/datacompy-integration#troubleshoot-sdk-discovery).
 
 ## Steps
 
-Compare each load separately with the same dispatch and identical options. Compare missing, extra, schema and changed-value counts. Capture exit 1 as evidence before continuing to the replay.
+Compare each delivery independently with the frozen source using identical options. Save the first report even when it finds differences, then check the corrected delivery. Compare missing and extra keys, changed values and schema differences.
 
 ## Decisions and review
 
-A corrected load must pass on its own. Retain both results and name the compared revisions. The customer owns the release decision.
+Exit 1 on the first run is an expected comparison result. Exit 2 means the comparison failed. A corrected delivery must pass its own check. The user owns the release decision.
 
 ## Output
 
-Return before/after discrepancies, residual differences and eligibility under the supplied rule.
+Identify both deliveries and the source revision. Report discrepancies before and after correction and state whether the corrected delivery matches.
 
 ## Example
 
-```sh
-open-data-products datacompy reconcile dispatch.csv first.csv --key order_id --json
-open-data-products datacompy reconcile dispatch.csv replay.csv --key order_id --json
-```
-
-A replay with identical keys and values in a different row order can match.
+> Compare both bundled deliveries against the original dispatch. Did the corrected delivery fix every discrepancy?

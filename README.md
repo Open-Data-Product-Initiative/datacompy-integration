@@ -4,9 +4,11 @@ This free SDK extension reconciles a source CSV and a delivered CSV by unique re
 
 The [Open Data Product Initiative](https://github.com/Open-Data-Product-Initiative/datacompy-integration) maintains this SDK integration for [Capital One’s DataComPy library](https://github.com/capitalone/datacompy). Its catalog ID in [Maysano SDK Plugins](https://maysano.com/sdk-plugins/) is `datacompy`.
 
+Explore more data product plugins in the [Maysano Shop](https://maysano.com/sdk-plugins/shop/).
+
 ## Install the skills from skills.sh
 
-Install all five DataComPy skills in the current project for Codex:
+Install all three DataComPy skills in the current project for Codex:
 
 ```sh
 npx skills add Open-Data-Product-Initiative/datacompy-integration --skill '*' --agent codex -y
@@ -37,6 +39,21 @@ open-data-products datacompy setup --json
 
 Skills are installed under `share/open-data-products/odp-datacompy/skills/` in the
 Python environment. Select the skill directory in your agent host.
+
+## Troubleshoot SDK discovery
+
+Activate the Python 3.12 environment where you installed the SDK and plugin. Run:
+
+```sh
+python -m pip show open-data-products odp-datacompy
+python -c "import shutil, sys; print(sys.executable); print(shutil.which('open-data-products'))"
+open-data-products datacompy setup --json
+```
+
+Check that the executable is in the selected environment and the setup report includes
+`ok: true`, the SDK version, and `odp-datacompy.reconcile` in `capabilities`. If the
+command is missing or resolves to another environment, activate the intended one and
+repeat the installation and check above.
 
 ## Development
 
@@ -78,26 +95,16 @@ report = reconcile("source.csv", "delivery.csv", key="order_id",
 
 Choose a skill for the job. Each folder includes instructions for Codex and Claude Code.
 
-- [Check the effect of numeric tolerance](skills/odp-datacompy-check-tolerance/SKILL.md) — Measure which CSV column differences remain when the agreed absolute numeric tolerance is applied.
-- [Reconcile a delivered CSV](skills/odp-datacompy-reconcile/SKILL.md) — Compare a dispatched CSV and a delivered CSV by unique record key to find missing rows, extra rows and changed values.
-- [Set up DataComPy](skills/odp-datacompy-setup/SKILL.md) — Verify that the selected SDK environment discovers the DataComPy integration before running its workflows.
-- [Trace missing delivery records](skills/odp-datacompy-trace-missing-keys/SKILL.md) — Identify records present on only one side of a CSV delivery and provide bounded examples for investigation.
-- [Verify a replayed CSV delivery](skills/odp-datacompy-verify-replay/SKILL.md) — Determine whether a corrected customer load resolves discrepancies against the same frozen dispatch.
+- [Reconcile a delivered CSV](skills/odp-datacompy-reconcile/SKILL.md) — Find missing and extra records, changed values and schema differences in a delivery.
+- [Check the effect of numeric tolerance](skills/odp-datacompy-check-tolerance/SKILL.md) — Show how many numeric mismatches an agreed absolute tolerance explains.
+- [Verify a corrected CSV delivery](skills/odp-datacompy-verify-replay/SKILL.md) — Check whether a corrected delivery resolves the original discrepancies.
 
 From an installation built from this revision, copy the chosen folder from `$VIRTUAL_ENV/share/open-data-products/odp-datacompy/skills/` into the project’s `.agents/skills/` for Codex or `.claude/skills/` for Claude Code. Copy the whole folder so the examples and release history travel with it.
 
 ## Build the Codex plugin ZIP
 
-The OpenAI directory edition bundles the five skills with their fixtures and
-informational setup links. To build it from a committed plugin revision, use
-the Maysano catalog exporter in a Python environment with `packaging` installed.
+Build the directory edition from a committed revision. It contains the same three skills and fixtures. The skills.sh edition also includes the Maysano Shop invitation.
 
 ```sh
-git clone https://github.com/Maysano/Professional-skills-and-workflows.git ../maysano-skill-catalog
-git -C ../maysano-skill-catalog fetch origin 34dff34c4a044e4be46b1bb6d1ea99cb1913b291
-git -C ../maysano-skill-catalog checkout --detach 34dff34c4a044e4be46b1bb6d1ea99cb1913b291
-python ../maysano-skill-catalog/scripts/build_codex_plugin.py . odp-datacompy-codex.zip
+python scripts/build_codex_zip.py odp-datacompy-codex.zip
 ```
-
-Installing this package makes the skills available in Codex. Each skill includes
-the local Python runtime installation and verification commands.

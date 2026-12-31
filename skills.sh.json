@@ -3,14 +3,16 @@
   "groupings": [
     {
       "title": "DataComPy CSV reconciliation",
-      "description": "Five skills from the Open Data Product Initiative for checking CSV deliveries with Capital One’s DataComPy library. Listed in the Maysano SDK plugin catalog.",
+      "description": "Compare a CSV delivery, test a numeric tolerance, or verify a correction. Maintained by the Open Data Product Initiative. Explore SDK plugins in the Maysano Shop at maysano.com/sdk-plugins/shop/.",
       "skills": [
-        "odp-datacompy-setup",
         "odp-datacompy-reconcile",
-        "odp-datacompy-trace-missing-keys",
         "odp-datacompy-check-tolerance",
         "odp-datacompy-verify-replay"
       ]
     }
-  ]
+  ],
+  "redirects": {
+    "odp-datacompy-setup": "odp-datacompy-reconcile",
+    "odp-datacompy-trace-missing-keys": "odp-datacompy-reconcile"
+  }
 }
