@@ -3,7 +3,7 @@
   "groupings": [
     {
       "title": "DataComPy CSV reconciliation",
-      "description": "Compare a CSV delivery, test a numeric tolerance, or verify a correction. Maintained by the Open Data Product Initiative. Explore SDK plugins in the Maysano Shop at maysano.com/sdk-plugins/shop/.",
+      "description": "Compare a CSV delivery, test a numeric tolerance, or verify a correction. Maintained by the Open Data Product Initiative. Explore SDK plugins in the Maysano Shop at plugins.maysano.com.",
       "skills": [
         "odp-datacompy-reconcile",
         "odp-datacompy-check-tolerance",

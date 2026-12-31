@@ -19,7 +19,7 @@
     "developerName": "Open Data Product Initiative",
     "category": "Developer Tools",
     "capabilities": [],
-    "websiteURL": "https://maysano.com/sdk-plugins/",
+    "websiteURL": "https://plugins.maysano.com/",
     "supportURL": "https://github.com/Open-Data-Product-Initiative/datacompy-integration/issues",
     "composerIcon": "./.codex-plugin/assets/publisher-icon.png",
     "logo": "./.codex-plugin/assets/publisher-icon.png",

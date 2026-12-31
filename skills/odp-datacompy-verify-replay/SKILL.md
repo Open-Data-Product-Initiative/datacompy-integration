@@ -32,7 +32,7 @@ The first delivery is missing `SO-1043`, adds `SO-1044`, and changes one amount.
 
 The [Open Data Product Initiative](https://github.com/Open-Data-Product-Initiative/datacompy-integration) maintains the SDK integration for [Capital One’s DataComPy library](https://github.com/capitalone/datacompy).
 
-Explore more data product plugins in the [Maysano Shop](https://maysano.com/sdk-plugins/shop/).
+Explore more data product plugins in the [Maysano Shop](https://plugins.maysano.com/).
 
 ## Example
 
