@@ -31,10 +31,12 @@ where = ["src"]
 odp_datacompy = ["plugin.json"]
 
 [tool.setuptools.data-files]
-"share/open-data-products/odp-datacompy/skills/odp-datacompy-setup" = ["skills/odp-datacompy-setup/SKILL.md"]
-"share/open-data-products/odp-datacompy/skills/odp-datacompy-reconcile" = ["skills/odp-datacompy-reconcile/SKILL.md"]
-
-"share/open-data-products/odp-datacompy/skills/odp-datacompy-reconcile/assets" = ["skills/odp-datacompy-reconcile/assets/*.csv"]
+"share/open-data-products/odp-datacompy/skills/odp-datacompy-check-tolerance" = ["skills/odp-datacompy-check-tolerance/RELEASE-HISTORY.md", "skills/odp-datacompy-check-tolerance/SKILL.md"]
+"share/open-data-products/odp-datacompy/skills/odp-datacompy-reconcile" = ["skills/odp-datacompy-reconcile/RELEASE-HISTORY.md", "skills/odp-datacompy-reconcile/SKILL.md"]
+"share/open-data-products/odp-datacompy/skills/odp-datacompy-reconcile/assets" = ["skills/odp-datacompy-reconcile/assets/delivery.csv", "skills/odp-datacompy-reconcile/assets/source.csv"]
+"share/open-data-products/odp-datacompy/skills/odp-datacompy-setup" = ["skills/odp-datacompy-setup/RELEASE-HISTORY.md", "skills/odp-datacompy-setup/SKILL.md"]
+"share/open-data-products/odp-datacompy/skills/odp-datacompy-trace-missing-keys" = ["skills/odp-datacompy-trace-missing-keys/RELEASE-HISTORY.md", "skills/odp-datacompy-trace-missing-keys/SKILL.md"]
+"share/open-data-products/odp-datacompy/skills/odp-datacompy-verify-replay" = ["skills/odp-datacompy-verify-replay/RELEASE-HISTORY.md", "skills/odp-datacompy-verify-replay/SKILL.md"]
 
 [tool.maysano.plugin-build]
 native-modules = ["odp_datacompy.cli"]
