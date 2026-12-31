@@ -78,11 +78,15 @@ From an installation built from this revision, copy the chosen folder from `$VIR
 
 ## Build the Codex plugin ZIP
 
-The directory package bundles all five skills and their example files. In a
-checkout of the desired revision, run:
+The OpenAI directory edition bundles the five skills with their fixtures and
+informational setup links. To build it from a committed plugin revision, use
+the Maysano catalog exporter in a Python environment with `packaging` installed.
 
 ```sh
-git archive --format=zip --output=odp-datacompy-codex.zip HEAD -- .codex-plugin skills LICENSE
+git clone https://github.com/Maysano/Professional-skills-and-workflows.git ../maysano-skill-catalog
+git -C ../maysano-skill-catalog fetch origin 34dff34c4a044e4be46b1bb6d1ea99cb1913b291
+git -C ../maysano-skill-catalog checkout --detach 34dff34c4a044e4be46b1bb6d1ea99cb1913b291
+python ../maysano-skill-catalog/scripts/build_codex_plugin.py . odp-datacompy-codex.zip
 ```
 
 Installing this package makes the skills available in Codex. Each skill includes

@@ -1,6 +1,6 @@
 {
   "name": "odp-datacompy",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Compare source and delivered CSV extracts by record key with the open-source DataComPy integration for the Open Data Products SDK.",
   "author": {
     "name": "Open Data Product Initiative",
