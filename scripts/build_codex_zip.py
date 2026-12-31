@@ -13,7 +13,7 @@ def build(output):
         ["git", "archive", "--format=zip", "HEAD", ".codex-plugin", "skills", "LICENSE"],
         cwd=root,
     )
-    shop_invitation = "Explore more data product plugins in the [Maysano Shop](https://plugins.maysano.com/)."
+    shop_invitation = "Explore more data product plugins in the [Maysano Shop](https://maysano.com/shop)."
     with tempfile.TemporaryDirectory(dir=output.parent) as temporary:
         staged = Path(temporary) / "plugin.zip"
         with zipfile.ZipFile(io.BytesIO(source)) as files, zipfile.ZipFile(staged, "w") as archive:

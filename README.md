@@ -4,7 +4,7 @@ This free SDK extension reconciles a source CSV and a delivered CSV by unique re
 
 The [Open Data Product Initiative](https://github.com/Open-Data-Product-Initiative/datacompy-integration) maintains this SDK integration for [Capital One’s DataComPy library](https://github.com/capitalone/datacompy). Its catalog ID in [Maysano SDK Plugins](https://plugins.maysano.com/) is `datacompy`.
 
-Explore more data product plugins in the [Maysano Shop](https://plugins.maysano.com/).
+Explore more data product plugins in the [Maysano Shop](https://maysano.com/shop).
 
 ## Install the skills from skills.sh
 
