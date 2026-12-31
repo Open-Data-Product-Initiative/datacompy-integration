@@ -34,7 +34,11 @@ The [Open Data Product Initiative](https://github.com/Open-Data-Product-Initiati
 
 Explore more data product plugins in the [Maysano Shop](https://maysano.com/sdk-plugins/shop/).
 
-Try the bundled example from this skill’s folder after setup:
+## Example
+
+> Compare both bundled deliveries against the original dispatch. Did the corrected delivery fix every discrepancy?
+
+Run from this skill’s folder after setup:
 
 ```sh
 open-data-products datacompy reconcile assets/dispatched.csv assets/first-load.csv --key order_id --key-limit 1 --json
@@ -70,7 +74,3 @@ Exit 1 on the first run is an expected comparison result. Exit 2 means the compa
 ## Output
 
 Identify both deliveries and the source revision. Report discrepancies before and after correction and state whether the corrected delivery matches.
-
-## Example
-
-> Compare both bundled deliveries against the original dispatch. Did the corrected delivery fix every discrepancy?

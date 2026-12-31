@@ -34,7 +34,11 @@ The [Open Data Product Initiative](https://github.com/Open-Data-Product-Initiati
 
 Explore more data product plugins in the [Maysano Shop](https://maysano.com/sdk-plugins/shop/).
 
-Try the bundled example from this skill’s folder after setup:
+## Example
+
+> Compare the bundled amounts exactly, then with a tolerance of 0.01. How many mismatches remain?
+
+Run from this skill’s folder after setup:
 
 ```sh
 open-data-products datacompy reconcile assets/source.csv assets/delivery.csv --key order_id --numeric-column amount --abs-tol 0 --json
@@ -70,7 +74,3 @@ One tolerance applies to every selected numeric column. Run separate comparisons
 ## Output
 
 Give the threshold and units, before-and-after mismatch counts and any remaining key or schema differences.
-
-## Example
-
-> Compare the bundled amounts exactly, then with a tolerance of 0.01. How many mismatches remain?

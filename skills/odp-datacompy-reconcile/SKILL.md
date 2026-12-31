@@ -35,7 +35,11 @@ The [Open Data Product Initiative](https://github.com/Open-Data-Product-Initiati
 
 Explore more data product plugins in the [Maysano Shop](https://maysano.com/sdk-plugins/shop/).
 
-Try the bundled example from this skill’s folder after setup:
+## Example
+
+> Compare the bundled order extracts by order_id. Show one missing and one unexpected key, and summarize any amount changes.
+
+Run from this skill’s folder after setup:
 
 ```sh
 open-data-products datacompy reconcile assets/source.csv assets/delivery.csv --key order_id --numeric-column amount --abs-tol 0.01 --key-limit 1 --json
@@ -70,7 +74,3 @@ Keep identifiers as text to preserve leading zeros. For an investigation, ask ho
 ## Output
 
 Return the comparison rules, counts and affected columns. Label any requested key samples as missing from delivery or extra in delivery.
-
-## Example
-
-> Compare the bundled order extracts by order_id. Show one missing and one unexpected key, and summarize any amount changes.
