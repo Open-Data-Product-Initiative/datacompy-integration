@@ -4,6 +4,16 @@ This free SDK extension reconciles a source CSV and a delivered CSV by unique re
 
 The [Open Data Product Initiative](https://github.com/Open-Data-Product-Initiative/datacompy-integration) maintains this SDK integration for [Capital One’s DataComPy library](https://github.com/capitalone/datacompy). Its catalog ID in [Maysano SDK Plugins](https://maysano.com/sdk-plugins/) is `datacompy`.
 
+## Install the skills from skills.sh
+
+Install all five DataComPy skills in the current project for Codex:
+
+```sh
+npx skills add Open-Data-Product-Initiative/datacompy-integration --skill '*' --agent codex -y
+```
+
+For Claude Code, use `--agent claude-code`. Each installed skill includes its source attribution and the commands to install and verify the Python SDK and plugin. [Browse the DataComPy skills on skills.sh](https://skills.sh/open-data-product-initiative/datacompy-integration).
+
 ## Use the skill
 
 Enable [`odp-datacompy-reconcile`](skills/odp-datacompy-reconcile/SKILL.md) in your agent host and ask:
