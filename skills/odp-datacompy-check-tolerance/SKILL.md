@@ -28,6 +28,8 @@ metadata:
 
 # Check the effect of numeric tolerance
 
+The [Open Data Product Initiative](https://github.com/Open-Data-Product-Initiative/datacompy-integration) maintains this SDK integration for [Capital One’s DataComPy library](https://github.com/capitalone/datacompy). Its catalog ID in [Maysano SDK Plugins](https://maysano.com/sdk-plugins/) is `datacompy`.
+
 ## Goal
 
 Measure which CSV column differences remain when the agreed absolute numeric tolerance is applied.

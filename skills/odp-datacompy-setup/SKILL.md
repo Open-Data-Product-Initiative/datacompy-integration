@@ -28,6 +28,8 @@ metadata:
 
 # Set up DataComPy
 
+The [Open Data Product Initiative](https://github.com/Open-Data-Product-Initiative/datacompy-integration) maintains this SDK integration for [Capital One’s DataComPy library](https://github.com/capitalone/datacompy). Its catalog ID in [Maysano SDK Plugins](https://maysano.com/sdk-plugins/) is `datacompy`.
+
 ## Goal
 
 Verify that the selected SDK environment discovers the DataComPy integration before running its workflows.
