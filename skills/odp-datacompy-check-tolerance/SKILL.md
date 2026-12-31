@@ -32,7 +32,7 @@ Two example amounts differ. A tolerance of `0.01` accepts the difference between
 
 The [Open Data Product Initiative](https://github.com/Open-Data-Product-Initiative/datacompy-integration) maintains the SDK integration for [Capital One’s DataComPy library](https://github.com/capitalone/datacompy).
 
-Explore more data product plugins in the [Maysano Shop](https://plugins.maysano.com/).
+Explore more data product plugins in the [Maysano Shop](https://maysano.com/shop).
 
 ## Example
 
